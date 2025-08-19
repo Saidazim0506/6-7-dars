@@ -1,0 +1,56 @@
+<!doctype html>
+<div class="container">
+<a class="brand" href="/">🎬 Kino</a>
+</div>
+</header>
+
+
+<main class="container">
+<h1>Barcha janrlar</h1>
+<ul class="chips">
+{% for g in genres %}
+<li><a href="{% url 'movies:genre' g.id %}">{{ g.name }}</a></li>
+{% empty %}
+<li>Hozircha janrlar yo‘q</li>
+{% endfor %}
+</ul>
+
+
+{% if selected_movie %}
+<article class="detail">
+<img src="{{ selected_movie.photo.url }}" alt="{{ selected_movie.name }}" class="poster-lg">
+<div>
+<h1>{{ selected_movie.name }}</h1>
+<p class="muted">Janr: <a href="{% url 'movies:genre' selected_movie.genre.id %}">{{ selected_movie.genre.name }}</a></p>
+<p>{{ selected_movie.description }}</p>
+{% if selected_movie.video %}
+<h2>Video</h2>
+<video src="{{ selected_movie.video.url }}" controls preload="metadata" width="720"></video>
+{% endif %}
+</div>
+</article>
+
+
+{% else %}
+<h2>{% if selected_genre %}{{ selected_genre.name }} janridagi filmlar{% else %}Barcha filmlar{% endif %}</h2>
+<div class="grid">
+{% for m in movies %}
+<article class="card">
+<a href="{% if selected_genre %}{% url 'movies:genre_detail' selected_genre.id m.id %}{% else %}{% url 'movies:detail' m.id %}{% endif %}">
+<img src="{{ m.photo.url }}" alt="{{ m.name }}" class="poster">
+<h3>{{ m.name }}</h3>
+</a>
+</article>
+{% empty %}
+<p>Hozircha filmlar yo‘q.</p>
+{% endfor %}
+</div>
+{% endif %}
+</main>
+
+
+<footer class="footer">
+<div class="container">&copy; {% now 'Y' %} Kino sayt</div>
+</footer>
+</body>
+</html>
